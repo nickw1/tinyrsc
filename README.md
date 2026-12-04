@@ -50,6 +50,63 @@ index page, and any subdirectories are mapped to URLs with filesystem routing. S
 
 I intend to expand the filesystem router to add such things as parameterised pages and error handling, though note that you can get the full URL via the standard `Request` object, as described below.
 
+## Sample package.json and tsconfig.json
+
+You'll need to install various dev dependencies to build, in particular Vite and the Vite React and RSC plugins. Here is 
+a sample `package.json`:
+```json
+{
+  "type": "module",
+  "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "fetch-to-node": "^2.1.0",
+    "hono": "^4.13.23",
+    "tinyrsc": "file:../tinyrsc/tinyrsc-0.0.3.tgz"
+  },
+  "scripts": {
+    "dev": "tsc && NODE_ENV=development tsx server.ts",
+    "build": "tinyrsc build",
+    "start": "tsc && NODE_ENV=production tsx server.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "@vitejs/plugin-rsc": "^0.5.41",
+    "rsc-html-stream": "^0.0.8",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  }
+}
+```
+
+and here is a sample `tsconfig.json`:
+
+```json
+{
+    "compilerOptions": {
+        "strict": true,
+        "noEmit": true,
+        "target": "esnext",
+        "module": "esnext",
+        "moduleResolution": "bundler",
+        "skipLibCheck": true,
+        "jsx": "preserve",
+        "allowJs": true,
+        "types": [
+            "vite/client",
+            "@vitejs/plugin-rsc/types"
+        ]
+    },
+    "include": [
+        "server.ts",
+        "./src/**/*.tsx"
+    ]
+}
+```
+
 ## Sample code
 
 Full documentation will follow. The minimal sample above shows the smallest possible server using Hono and Node, in production mode.
@@ -77,7 +134,7 @@ app.get(/assets\/.*$/, express.static('dist/client'));
 // property, which is a ViteDevServer, so you can attach the Vite middlewares to your app object
 // manually, e.g. "app.use(viteServer.middlewares)"
 
-const { requestHandler } = await init(app);
+const { requestHandler } = await init();
 // If we have a request handler (i.e. we are in production mode...)
 if (requestHandler) {
     app.use('/', async (req: ExpressRequest, res: ExpressResponse) => {
