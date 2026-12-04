@@ -1,6 +1,6 @@
 # tinyrsc
 
-A simple, lightweight and minimalist React Server Components micro-framework, based on [Vite's RSC plugin, `@vitejs/plugin-rsc`](https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-rsc). Currently in early development, though usable.
+A simple, lightweight and minimalist React Server Components micro-framework, based on [Vite's RSC plugin, `@vitejs/plugin-rsc`](https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-rsc).
 
 
 ```typescript
@@ -9,8 +9,8 @@ import { serve } from "@hono/node-server";
 import { init } from 'tinyrsc';
 const app = new Hono();
 
-// In production mode, init() returns a requestHandler function to process your RSC request. This takes a Web-standard
-// (fetch) Request object and returns a Response.
+// In production mode, init() returns a requestHandler function to process your RSC request. 
+// This takes a Web-standard (fetch) Request object and returns a Response.
 // In dev mode, init() returns a ViteDevServer instead, which will handle your requests for you. 
 // However, you need to add the Vite middlewares yourself.
 
@@ -38,18 +38,24 @@ Rather than use another, larger framework such as Next.js I discovered Vite's lo
 
 As stated above, `tinyrsc` is a very small and minimalist micro-framework. It does not try to do more than what I'd consider the absolute fundamentals of RSCs, i.e. RSCs themselves, server-side rendering, client components, server functions, a filesystem router (easy due to the Vite plugin's globbing API) and component refresh.
 
-It's intended to be used not as something to handle all your app needs, but to focus on the RSC and React part of your app and that alone. It's intended to be used with a standard server framework (it works nicely with Express) and the philosophy is to leave that standard server framework to handle common app tasks such as middleware, API routes, and so on.
+It's intended to be used not as something to handle all your app needs, but to focus on the RSC and React part of your app and that alone. It's intended to be used with a standard server framework (it works nicely with Hono and Express, and likely any
+framework using either fetch or Connect APIs). The philosophy is to leave that standard server framework to handle common app requirements such as middleware, API routes, and so on - rather than have to learn the RSC framework's own solutions for
+these requirements.
 
+## Where to place your components
+
+You add your React components to the `src` directory; in future, this will be configurable, but not
+just yet. So if you create an `index.tsx` RSC in `src`, this will become your app's main
+index page, and any subdirectories are mapped to URLs with filesystem routing. So for example an `index.tsx` inside the subdirectory `about` will be accessible via the `/about` endpoint.
+
+I intend to expand the filesystem router to add such things as parameterised pages and error handling, though note that you can get the full URL via the standard `Request` object, as described below.
 
 ## Sample code
 
 Full documentation will follow. The minimal sample above shows the smallest possible server using Hono and Node, in production mode.
 
-Here is a sample using Express. Note that you add your React components to the `src` directory; in future, this will be configurable, but not
-just yet. So if you create an `index.tsx` RSC in `src`, this will become your app's main
-index page, and any subdirectories are mapped to URLs with filesystem routing. So for example an `index.tsx` inside the subdirectory `about` will be accessible via the `/about` endpoint.
-
-I intend to expand the filesystem router to add such things as parameterised pages and error handling, though note that you can get the full URL via the standard `Request` object, as described below.
+Here is a sample using Express, which requires you to convert between Express-style (Connect) requests and responses and
+Web-standard (fetch) equivalents. 
 
 ```typescript
 import express, { Request as ExpressRequest, Response as ExpressResponse } from 'express';
@@ -69,7 +75,7 @@ app.get(/assets\/.*$/, express.static('dist/client'));
 //
 // Note that in development mode, the object returned by init() includes a "viteServer"
 // property, which is a ViteDevServer, so you can attach the Vite middlewares to your app object
-// manually, e.g. `app.use(viteServer.middlewares)`
+// manually, e.g. "app.use(viteServer.middlewares)"
 
 const { requestHandler } = await init(app);
 // If we have a request handler (i.e. we are in production mode...)
@@ -131,7 +137,8 @@ import { getPendingResponseHeaders } from 'tinyrsc/server';
 
 ## How well does it work and what problems may arise?
 
-I have now moved my [lilt](https://github.com/nickw1/lilt) tool, which is a non-trivial medium-sized app, to `tinyrsc` and have had no problems so far. This app makes use of RSCs, client components, and server functions, and works with a few third-party npm packages. In particular, it uses all of the following packages, and all work fine:
+`tinyrsc` is used for a real app which I use on a day-to-day basis for work, [lilt](https://github.com/nickw1/lilt) - a
+lightweight interactive learning and notes delivery system. This app makes use of RSCs, client components, and server functions, and works with a few third-party npm packages. In particular, it uses all of the following packages, and all work fine:
 
 - [`markdown-to-jsx`](https://github.com/quantizor/markdown-to-jsx)
 - [`html-react-parser`](https://github.com/remarkablemark/html-react-parser)
