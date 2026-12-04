@@ -36,10 +36,10 @@ Rather than use another, larger framework such as Next.js I discovered Vite's lo
 
 ## Features of tinyrsc
 
-As stated above, `tinyrsc` is a very small and minimalist micro-framework. It does not try to do more than what I'd consider the absolute fundamentals of RSCs, i.e. RSCs themselves, server-side rendering, client components, server functions, a filesystem router (easy due to the Vite plugin's globbing API) and component refresh.
+As stated above, `tinyrsc` is a very small and minimalist micro-framework. It allows you to implement RSCs themselves, server-side rendering, client components, server functions, a filesystem router (easy due to the Vite plugin's globbing API) and component refresh.
 
-It's intended to be used not as something to handle all your app needs, but to focus on the RSC and React part of your app and that alone. It's intended to be used with a standard server framework (it works nicely with Hono and Express, and likely any
-framework using either fetch or Connect APIs). The philosophy is to leave that standard server framework to handle common app requirements such as middleware, API routes, and so on - rather than have to learn the RSC framework's own solutions for
+It's not intended to be used not as something to handle all your app needs, but to focus on the RSC and React part of your app and that alone. You use it wth a standard server framework (it works nicely with Hono and Express, and likely any
+framework using either fetch or Connect APIs). The philosophy is to leave that standard server framework to handle common app requirements such as middleware, API routes, and so on, rather than having to learn the RSC framework's own solutions for
 these requirements.
 
 ## Where to place your components
