@@ -2,6 +2,29 @@
 
 A simple, lightweight and minimalist React Server Components micro-framework, based on [Vite's RSC plugin, `@vitejs/plugin-rsc`](https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-rsc). Currently in early development, though usable.
 
+
+```typescript
+import { Hono } from "hono";
+import { serve } from "@hono/node-server";
+import { init } from 'tinyrsc';
+const app = new Hono();
+
+// In production mode, init() returns a requestHandler function to process your RSC request. This takes a Web-standard
+// (fetch) Request object and returns a Response.
+// In dev mode, init() returns a ViteDevServer instead, which will handle your requests for you. 
+// However, you need to add the Vite middlewares yourself.
+
+const { requestHandler } = await init();
+
+app.use('/', async(c) => {
+    if(requestHandler !== null) {
+         return await requestHandler(c.req.raw);
+    }
+});
+
+serve(app, (info) => console.log(`Server running on port ${info.port}.`) );
+```
+
 ## Why
 
 I have been developing a learning tool, [lilt](https://github.com/nickw1/lilt), for a while. Originally using JSON APIs and client-side React, I subsequently decided to incorporate RSCs and server functions making use of [`@lazarv/react-server`](https://github.com/lazarv/react-server), a great independently-developed RSC framework. Unfortunately earlier this year, this framework moved to read-only mode, and being concerned about maintenance issues I decided to eventually look into other options.
@@ -20,7 +43,9 @@ It's intended to be used not as something to handle all your app needs, but to f
 
 ## Sample code
 
-Full documentation will follow. For now, here is a sample using Express. Note that you add your React components to the `src` directory; in future, this will be configurable, but not
+Full documentation will follow. The minimal sample above shows the smallest possible server using Hono and Node, in production mode.
+
+Here is a sample using Express. Note that you add your React components to the `src` directory; in future, this will be configurable, but not
 just yet. So if you create an `index.tsx` RSC in `src`, this will become your app's main
 index page, and any subdirectories are mapped to URLs with filesystem routing. So for example an `index.tsx` inside the subdirectory `about` will be accessible via the `/about` endpoint.
 
