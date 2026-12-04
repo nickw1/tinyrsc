@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 import { createRequire } from 'node:module';
 import react from '@vitejs/plugin-react';
 import rsc from '@vitejs/plugin-rsc';
-import type { RequestHandler, ConnectApp } from 'tinyrsc/server';
+import type { RequestHandler } from 'tinyrsc/server';
 
 export async function createDevServer() {
 
@@ -40,10 +40,9 @@ export async function getRequestHandler(): Promise<RequestHandler> {
     return handleRequest;
 }
 
-export async function init(app?: ConnectApp): Promise<{viteServer: ViteDevServer | null, requestHandler: RequestHandler | null}> {
+export async function init(): Promise<{ viteServer: ViteDevServer | null, requestHandler: RequestHandler | null }> {
     if (process.env.NODE_ENV === 'development') {
         const viteServer = await createDevServer();
-        app?.use(viteServer.middlewares);
         return { viteServer, requestHandler: null }
     } else {
         const requestHandler = await getRequestHandler();

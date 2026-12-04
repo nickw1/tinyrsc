@@ -42,12 +42,9 @@ app.get(/assets\/.*$/, express.static('dist/client'));
 // If "development", it will spin up a Vite dev server to handle your requests.
 // If "production", it will return an object containing a tinyrsc RequestHandler.
 //
-// You can provide a Connect-compatible app (e.g. Express app) as an argument; if so, it will
-// attach the Vite middlewares to it automatically.
-//
-// If not, note that in development mode, the object returned by init() includes a "viteServer"
+// Note that in development mode, the object returned by init() includes a "viteServer"
 // property, which is a ViteDevServer, so you can attach the Vite middlewares to your app object
-// manually.
+// manually, e.g. `app.use(viteServer.middlewares)`
 
 const { requestHandler } = await init(app);
 // If we have a request handler (i.e. we are in production mode...)

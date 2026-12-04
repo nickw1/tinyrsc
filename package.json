@@ -1,7 +1,7 @@
 {
   "type": "module",
   "name": "tinyrsc",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "files": [
     "framework/app.js",
     "framework/entry.*.tsx",
@@ -9,6 +9,7 @@
     "dist"
   ],
   "dependencies": {
+    "fetch-to-node": "^2.1.0",
     "react-element-to-jsx-string": "^17.0.1"
   },
   "devDependencies": {

@@ -21,7 +21,7 @@ export default defineConfig({
 
         minify: false,
         rolldownOptions: {
-            external: id => id.startsWith("node:") || id.startsWith("@vitejs/") || ['react', 'react-dom', 'vite', 'express'].indexOf(id) >= 0
+            external: id => id.startsWith("node:") || id.startsWith("@vitejs/") || ['react', 'react-dom', 'vite'].indexOf(id) >= 0
         }
     },
 });
