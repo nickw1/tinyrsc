@@ -1,7 +1,7 @@
 {
   "type": "module",
   "name": "tinyrsc",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "files": [
     "framework/app.js",
     "framework/entry.*.tsx",
@@ -23,7 +23,7 @@
     "react-dom": "^19.3.1",
     "rsc-html-stream": "^0.0.8",
     "typescript": "^5.9.3",
-    "vite": "^8.3.5"
+    "vite": "^8.4.4"
   },
   "peerDependencies": {
     "react": "^19.3.1",

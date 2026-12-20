@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import { resolve } from 'path';
+
 
 
 export default defineConfig({
@@ -10,9 +10,9 @@ export default defineConfig({
     build: {
         lib: {
             entry: { 
-                main: resolve(import.meta.dirname, 'framework/main.ts'), 
-                client: resolve(import.meta.dirname, 'framework/client.ts'),
-                server: resolve(import.meta.dirname, 'framework/server.ts'),
+                main: './framework/main.ts', 
+                client: './framework/client.ts',
+                server: './framework/server.ts',
             },
             name: 'tinyrsc',
             fileName: (format, entryName) => `tinyrsc.${entryName == "main" ? "": `${entryName}.`}${format}.js`,
